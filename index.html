@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glossy Natural | Premium Beauty & Skincare</title>
+  
+  <!-- Fonts inspired by your reference code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+  <style>
+    /* Global Reset & Base Typography */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      -webkit-text-size-adjust: 100%;
+      line-height: 1.15;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: #212225;
+      background-color: #fcfcfc;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Color Palette - Elegant Glossy Natural Aesthetic */
+    :root {
+      --primary-color: #12703c; /* Evergreen Accent from reference */
+      --accent-glow: #8dbf2e;    /* Bright Green Accent from reference */
+      --luxury-accent: #d4af37;  /* Soft Gold Glow */
+      --dark-text: #212225;
+      --light-bg: #f7f9f6;
+      --white: #ffffff;
+      --border-color: #d7d7d7;
+    }
+
+    /* Container Utility Layouts (matching max-wrapper pattern from source code) */
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .max-wrapper-1228 {
+      max-width: 1228px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation Structure */
+    header.cmp-experiencefragment--header {
+      border-bottom: 2px solid var(--border-color);
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80px;
+      padding: 15px 24px;
+    }
+
+    .header-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary-color);
+      text-transform: uppercase;
+    }
+
+    .header-logo span {
+      color: var(--accent-glow);
+    }
+
+    nav.main-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav.main-nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: color 0.2s ease;
+    }
+
+    nav.main-nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .button.signup-btn .cmp-button {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .button.signup-btn .cmp-button:hover {
+      background-color: var(--accent-glow);
+    }
+
+    /* Hero Section - Matching left-text-right-image layout */
+    .hero-section {
+      background-color: var(--light-bg);
+      padding: 60px 0;
+    }
+
+    .hero-container {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-container {
+        flex-direction: row;
+      }
+      .hero-text {
+        width: 45%;
+      }
+      .hero-image {
+        width: 55%;
+      }
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      color: var(--primary-color);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .cmp-button.primary-btn {
+      background-color: var(--accent-glow);
+      color: var(--primary-color);
+      padding: 16px 32px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      display: inline-block;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cmp-button.primary-btn:hover {
+      background-color: var(--primary-color);
+      color: var(--white);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Section Headers */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 30px 0;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 3px;
+      background-color: var(--accent-glow);
+      bottom: 0;
+      left: 20%;
+    }
+
+    /* Product Grid Structure */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    .product-info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-brand {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .product-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 15px;
+      border-top: 1px solid var(--light-bg);
+    }
+
+    .product-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark-text);
+    }
+
+    .add-to-cart-btn {
+      background-color: var(--primary-color);
+      color: var(--white);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.2s;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: var(--accent-glow);
+    }
+
+    /* Footer Section (matching reference code structure) */
+    footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding-top: 40px;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 40px;
+    }
+
+    .footer-col {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .footer-col h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--dark-text);
+    }
+
+    .footer-col p, .footer-col li {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+      list-style: none;
+      margin-bottom: 8px;
+    }
+
+    .footer-copyright {
+      border-top: 1px solid var(--border-color);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation Structure -->
+  <header class="cmp-experiencefragment--header">
+    <div class="max-wrapper-1228 header-container">
+      <a href="#" class="header-logo">Glossy <span>Natural</span></a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#skincare">Face & Skincare</a></li>
+          <li><a href="#eyes-lips">Eyes & Lips</a></li>
+          <li><a href="#hair-body">Hair & Body</a></li>
+        </ul>
+      </nav>
+      <div class="button signup-btn">
+        <button class="cmp-button">Shop All</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="max-wrapper-1228 hero-container">
+      <div class="hero-text">
+        <h1>Radiant Glow, Effortless Beauty.</h1>
+        <p>Curated premium skincare and beauty essentials crafted to nourish, protect, and illuminate your skin every single day.</p>
+        <a href="#skincare" class="cmp-button primary-btn">Explore Collection</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80" alt="Glossy Natural Beauty Lineup">
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-wrapper-1228">
+
+    <!-- Category 1: Face & Skincare -->
+    <section id="skincare">
+      <div class="section-title">
+        <h2>Face & Skincare</h2>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Cetaphil</span>
+            <div class="product-heading">Pure Simplicity: Everyday Gentle Cleanse</div>
+            <div class="product-description">Gentle Skin Cleanser for soothing, balanced washing.</div>
+            <div class="product-footer">
+              <span class="product-price">$15</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Pixi</span>
+            <div class="product-heading">Unveil Your Radiant Glow</div>
+            <div class="product-description">Glow Tonic exfoliating treatment for bright, smooth skin.</div>
+            <div class="product-footer">
+              <span class="product-price">$18</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">CeraVe</span>
+            <div class="product-heading">Essential All-Day Hydration</div>
+            <div class="product-description">Moisturising Cream for long-lasting barrier protection.</div>
+            <div class="product-footer">
+              <span class="product-price">$19</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Tatcha</span>
+            <div class="product-heading">Indulgence in a Jar: Ultimate Dewy Radiance</div>
+            <div class="product-description">The Dewy Skin Cream for rich, luxurious nourishment.</div>
+            <div class="product-footer">
+              <span class="product-price">$72</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Benefit Cosmetics</span>
+            <div class="product-heading">Instant Blur: Your Poreless Canvas</div>
+            <div class="product-description">The POREfessional Primer to smooth out skin texture.</div>
+            <div class="product-footer">
+              <span class="product-price">$35</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">NARS</span>
+            <div class="product-heading">Flawless Coverage, Natural Luminous Finish</div>
+            <div class="product-description">Sheer Glow Foundation for an even, glowing base.</div>
+            <div class="product-footer">
+              <span class="product-price">$50</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">NARS</span>
+            <div class="product-heading">Seamless Coverage: Erase, Brighten & Perfect</div>
+            <div class="product-description">Radiant Creamy Concealer to hide blemishes effortlessly.</div>
+            <div class="product-footer">
+              <span class="product-price">$32</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Rare Beauty</span>
+            <div class="product-heading">A Weightless Flush of Effortless Color</div>
+            <div class="product-description">Soft Pinch Liquid Blush for a soft, radiant cheek tone.</div>
+            <div class="product-footer">
+              <span class="product-price">$23</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Chanel</span>
+            <div class="product-heading">Sun-Kissed Luxury for a Healthy Glow</div>
+            <div class="product-description">Les Beiges Healthy Glow Bronzing Cream for velvet warmth.</div>
+            <div class="product-footer">
+              <span class="product-price">$60</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Charlotte Tilbury</span>
+            <div class="product-heading">Your Bottled Red-Carpet Glow</div>
+            <div class="product-description">Hollywood Flawless Filter for lit-from-within illumination.</div>
+            <div class="product-footer">
+              <span class="product-price">$49</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Urban Decay</span>
+            <div class="product-heading">Lock in Your Look: 16-Hour Perfect Hold</div>
+            <div class="product-description">All Nighter Setting Spray to secure makeup all day.</div>
+            <div class="product-footer">
+              <span class="product-price">$36</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Category 2: Eyes & Lips -->
+    <section id="eyes-lips">
+      <div class="section-title">
+        <h2>Eyes & Lips</h2>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">L'Oréal Paris</span>
+            <div class="product-heading">Voluptuous Lashes, Dramatic Lift</div>
+            <div class="product-description">Lash Paradise Mascara for intense length and volume.</div>
+            <div class="product-footer">
+              <span class="product-price">$13</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Tweezerman</span>
+            <div class="product-heading">Precision Curl for High-Impact Eyes</div>
+            <div class="product-description">Classic Eyelash Curler designed for long-lasting curl.</div>
+            <div class="product-footer">
+              <span class="product-price">$24</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Stila</span>
+            <div class="product-heading">Sharp Precision That Won't Budge</div>
+            <div class="product-description">Stay All Day Liquid Eye Liner for sleek, accurate lines.</div>
+            <div class="product-footer">
+              <span class="product-price">$24</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Benefit Cosmetics</span>
+            <div class="product-heading">Instant Fullness: Tint, Tame & Volumize</div>
+            <div class="product-description">Gimme Brow+ Volumizing Gel for defined eyebrows.</div>
+            <div class="product-footer">
+              <span class="product-price">$26</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Urban Decay</span>
+            <div class="product-heading">The Ultimate Neutral Eye Collection</div>
+            <div class="product-description">Naked Eyeshadow Palette featuring iconic neutral shades.</div>
+            <div class="product-footer">
+              <span class="product-price">$59</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">e.l.f.</span>
+            <div class="product-heading">High-Shine Hydration Without Sticky Residue</div>
+            <div class="product-description">Glow Reviver Lip Oil for smooth, nourished lips.</div>
+            <div class="product-footer">
+              <span class="product-price">$8</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">MAC</span>
+            <div class="product-heading">Iconic Color, Timeless Matte Finish</div>
+            <div class="product-description">Classic Matte Lipstick for rich pigmentation.</div>
+            <div class="product-footer">
+              <span class="product-price">$23</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Category 3: Hair & Body -->
+    <section id="hair-body">
+      <div class="section-title">
+        <h2>Hair & Body</h2>
+      </div>
+      <div class="product-grid">
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Batiste</span>
+            <div class="product-heading">Instant Refresh Between Washes</div>
+            <div class="product-description">Dry Shampoo to instantly absorb oil and add volume.</div>
+            <div class="product-footer">
+              <span class="product-price">$10</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-info">
+            <span class="product-brand">Color Wow</span>
+            <div class="product-heading">Liquid Glass Shine for Super-Glossy Locks</div>
+            <div class="product-description">Money Masque for deep conditioning and sleek texture.</div>
+            <div class="product-footer">
+              <span class="product-price">$45</span>
+              <button class="add-to-cart-btn"><span class="material-icons" style="font-size: 16px;">shopping_bag</span> Add</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="max-wrapper-1228 footer-section">
+      <div class="footer-col">
+        <h3>Glossy Natural</h3>
+        <p>Your destination for clean, high-performance skincare and beauty products tailored for effortless everyday beauty.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Customer Care</h3>
+        <ul>
+          <li>Help Center</li>
+          <li>Shipping & Delivery</li>
+          <li>Returns & Exchanges</li>
+          <li>Track Order</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal & Privacy</h3>
+        <ul>
+          <li>Privacy Policy</li>
+          <li>Terms of Service</li>
+          <li>Cookie Preferences</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <p>&copy; 2026 Glossy Natural Skincare Ltd. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
